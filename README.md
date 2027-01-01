@@ -1,343 +1,335 @@
-# FarmaGestão
+ <div align="center">
 
-> **Trabalho acadêmico** da disciplina de Innovation Lab — Sistemas de Informação, Impacta.
-> **Grupo:**
-> - Vinícius de Faria Leal
-> - Sérgio Teresa Sebastião
-> - Gustavo Pedrosa Alves
-> - Luan Santiago Papaterra
+<img src="https://capsule-render.vercel.app/api?type=venom&height=200&color=0:050816,50:101B3D,100:00D9FF&text=FarmaGest%C3%A3o&fontColor=FFFFFF&fontSize=55&fontAlignY=45&animation=fadeIn&stroke=00D9FF&strokeWidth=1" width="100%" />
 
-O FarmaGestão é um aplicativo web para operação interna de farmácias. Ele centraliza vendas, clientes, produtos, estoque, fornecedores e equipe, separando as ações entre gestor e colaborador.
+### Sistema de gerenciamento de operações farmacêuticas
 
-O frontend foi construído em Reflex, em Python, e utiliza o Xano como backend e banco de dados.
+**Gestão integrada de vendas, clientes, produtos, estoque e equipe.**
 
-> **Sobre os nomes:** *FarmaGestão* é o nome do sistema. `connectdrogs` é o nome da pasta da aplicação Reflex dentro do repositório.
+[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Reflex](https://img.shields.io/badge/Reflex-5A45FF?style=for-the-badge&logo=react&logoColor=white)](https://reflex.dev/)
+[![Xano](https://img.shields.io/badge/Xano-FF6D5A?style=for-the-badge)](https://www.xano.com/)
+[![HTTPX](https://img.shields.io/badge/HTTPX-222222?style=for-the-badge&logo=python&logoColor=white)](https://www.python-httpx.org/)
+[![OpenSpec](https://img.shields.io/badge/OpenSpec-00D9FF?style=for-the-badge&logoColor=black)](https://github.com/Fission-AI/OpenSpec)
 
-## Sumário
+</div>
 
-- [Problema resolvido](#problema-resolvido)
-- [Público-alvo](#público-alvo)
-- [Como executar](#como-executar)
-- [Perfis de usuários](#perfis-de-usuários)
-- [Funcionalidades](#funcionalidades)
-- [Manual de utilização](#manual-de-utilização)
-- [Exemplos de utilização](#exemplos-de-utilização)
-- [Limitações conhecidas](#limitações-conhecidas)
-- [Tecnologias](#tecnologias)
-- [Estrutura principal](#estrutura-principal)
-- [Documentação relacionada](#documentação-relacionada)
+---
 
-## Problema resolvido
+## 📌 Sobre o projeto
 
-O sistema substitui controles dispersos por uma única ferramenta para acompanhar vendas, identificar itens abaixo do estoque mínimo e registrar a equipe responsável pelos atendimentos. Também ajuda a controlar medicamentos controlados, que exigem cliente cadastrado e número de receita.
+O **FarmaGestão** é um aplicativo web desenvolvido como projeto acadêmico na disciplina de Innovation Lab, do curso de Sistemas de Informação da Faculdade Impacta.
 
-## Público-alvo
+A aplicação foi criada para centralizar e organizar as operações internas de uma farmácia, reunindo funcionalidades de gerenciamento de vendas, clientes, produtos, estoque, fornecedores e colaboradores.
 
-- Gestores de farmácia.
-- Colaboradores responsáveis pelo atendimento.
-- Pessoas avaliadoras que precisam testar o projeto e seus fluxos.
+O sistema possui diferentes níveis de acesso, divididos entre **gestor e colaborador**, permitindo que cada perfil utilize somente as funcionalidades correspondentes às suas responsabilidades.
 
-O cliente da farmácia é apenas um cadastro mantido pela equipe; ele não possui acesso ao aplicativo.
+O frontend foi desenvolvido em Python utilizando Reflex, enquanto o Xano é responsável pelo backend, banco de dados e disponibilização das APIs.
 
-## Como executar
+## 🖥️ Demonstração do sistema
 
-### Versão publicada
+<div align="center">
 
-Não há uma URL pública configurada neste repositório. A aplicação deve ser publicada em um serviço de hospedagem compatível com Reflex e conectada ao mesmo workspace Xano configurado no projeto. Até que o deploy seja realizado, o aplicativo pode ser acessado localmente.
+### Tela de login
+
+<img src="docs/imagens/login.png" width="85%" alt="Tela de login do FarmaGestão" />
+
+### Dashboard do gestor
+
+<img src="docs/imagens/dashboard.png" width="85%" alt="Dashboard do gestor" />
+
+*Painel com indicadores de vendas, produtos, estoque e colaboradores.*
+
+</div>
+
+### Principais módulos
+
+<table>
+<tr>
+<td width="50%" align="center">
+
+**📦 Controle de estoque**
+
+<img src="docs/imagens/estoque.png" width="100%" alt="Tela de estoque" />
+
+</td>
+<td width="50%" align="center">
+
+**💊 Gestão de produtos**
+
+<img src="docs/imagens/produtos.png" width="100%" alt="Tela de produtos" />
+
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+
+**🏭 Fornecedores**
+
+<img src="docs/imagens/fornecedores.png" width="100%" alt="Tela de fornecedores" />
+
+</td>
+<td width="50%" align="center">
+
+**💳 Registro de vendas**
+
+<img src="docs/imagens/vendas.png" width="100%" alt="Tela de vendas" />
+
+</td>
+</tr>
+</table>
+
+---
+
+## ⚙️ Funcionalidades
+
+### Gestão de produtos e estoque
+
+- Cadastro e gerenciamento de produtos e categorias.
+- Consulta de disponibilidade em estoque.
+- Identificação de produtos com estoque crítico.
+- Atualização automática do estoque após a confirmação de uma venda.
+- Bloqueio de vendas quando não existe quantidade suficiente em estoque.
+
+### Gestão de vendas
+
+- Registro de vendas presenciais e online.
+- Diferentes formas de pagamento: dinheiro, cartão e Pix.
+- Cálculo automático do valor total.
+- Consulta ao histórico de vendas.
+- Identificação do colaborador responsável pela venda.
+- Regras específicas para medicamentos controlados, exigindo cliente cadastrado e número da receita.
+
+### Gestão de clientes
+
+- Cadastro e consulta de clientes.
+- Gerenciamento de endereços.
+- Associação de clientes às vendas.
+
+### Gestão de fornecedores
+
+- Cadastro, consulta e gerenciamento de fornecedores.
+
+### Gestão de equipe
+
+- Cadastro de colaboradores.
+- Inativação e reativação de funcionários.
+- Controle de permissões por perfil.
+- Consulta de informações da equipe.
+
+### Dashboard gerencial
+
+- Indicadores de vendas.
+- Quantidade de itens vendidos.
+- Identificação de produtos com estoque crítico.
+- Acompanhamento de colaboradores ativos.
+
+---
+
+## 🔐 Controle de acesso
+
+O FarmaGestão utiliza diferentes níveis de permissão para separar as responsabilidades dentro da aplicação.
+
+| Funcionalidade | Gestor | Colaborador |
+|---|:---:|:---:|
+| Dashboard gerencial | ✅ | ❌ |
+| Histórico de vendas | ✅ | ❌ |
+| Gerenciamento de produtos | ✅ | ❌ |
+| Gerenciamento de fornecedores | ✅ | ❌ |
+| Gerenciamento da equipe | ✅ | ❌ |
+| Consulta de estoque | ✅ | ✅ |
+| Cadastro de clientes | ❌ | ✅ |
+| Registro de vendas | ❌ | ✅ |
+| Consulta de vendas | ❌ | ✅ |
+| Alteração dos próprios dados de acesso | — | ✅ |
+
+O cliente é mantido como registro cadastral da aplicação, não possuindo acesso próprio ao sistema.
+
+---
+
+## 🧰 Tecnologias utilizadas
+
+<div align="center">
+
+[![Python](https://skillicons.dev/icons?i=python&theme=dark)](https://www.python.org/)
+[![Git](https://skillicons.dev/icons?i=git&theme=dark)](https://git-scm.com/)
+[![GitHub](https://skillicons.dev/icons?i=github&theme=dark)](https://github.com/)
+[![VS Code](https://skillicons.dev/icons?i=vscode&theme=dark)](https://code.visualstudio.com/)
+
+</div>
+
+| Tecnologia | Aplicação no projeto |
+|---|---|
+| Python | Linguagem principal do frontend |
+| Reflex | Construção da interface web |
+| Xano | Backend, banco de dados e APIs |
+| XanoScript | Definição de estruturas e funcionalidades no Xano |
+| HTTPX | Comunicação com as APIs |
+| OpenSpec | Organização e especificação de mudanças |
+| Git e GitHub | Versionamento e colaboração |
+
+### Desenvolvimento orientado por especificações
+
+O projeto também utilizou **OpenSpec**, uma abordagem de desenvolvimento orientado por especificações (*Spec-Driven Development*).
+
+Essa metodologia ajudou a organizar requisitos, documentar alterações e estruturar o desenvolvimento de funcionalidades antes de sua implementação.
+
+---
+
+## 🏗️ Estrutura do projeto
+
+```text
+PharmaGest-o/
+│
+├── .github/                 # Configurações e recursos do GitHub
+├── .agents/                 # Recursos de apoio ao desenvolvimento
+│
+├── api/                     # Comunicação e integração com o Xano
+│
+├── connectdrogs/            # Aplicação frontend em Reflex
+│
+├── docs/
+│   ├── imagens/             # Capturas de tela da aplicação
+│   ├── prototipo/           # Protótipo visual
+│   ├── banco-de-dados.dbml  # Modelo do banco de dados
+│   ├── domain-model.md      # Modelo de domínio
+│   └── project-overview.md  # Visão geral do projeto
+│
+├── openspec/
+│   ├── changes/             # Histórico de mudanças
+│   └── specs/               # Especificações das funcionalidades
+│
+├── tests/                   # Testes automatizados
+│
+├── xano/
+│   ├── api/                 # Endpoints
+│   ├── function/            # Funções
+│   └── table/               # Estruturas de tabelas
+│
+├── .env.example
+├── .gitignore
+├── requirements.txt
+└── rxconfig.py
+```
+
+---
+
+## 🚀 Como executar o projeto
 
 ### Pré-requisitos
 
 - Python 3.10 ou superior.
-- Um workspace no [Xano](https://www.xano.com/) com a API do projeto configurada (a URL é usada na variável `XANO_BASE_URL`).
+- Conta e workspace configurado no Xano.
+- Git instalado.
 
-### Instalação
+### 1. Clone o repositório
 
-**Windows (PowerShell):**
+```bash
+git clone https://github.com/gustavopedrosa-dev/PharmaGest-o.git
+```
+
+### 2. Acesse a pasta do projeto
+
+```bash
+cd PharmaGest-o
+```
+
+### 3. Crie um ambiente virtual
+
+**Windows:**
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\python.exe -m pip install reflex==0.10.0 httpx==0.28.1
+.venv\Scripts\activate
 ```
 
-**Linux ou macOS:**
+**Linux/macOS:**
 
 ```bash
 python3 -m venv .venv
-.venv/bin/python -m pip install reflex==0.10.0 httpx==0.28.1
+source .venv/bin/activate
 ```
 
-### Configuração
+### 4. Instale as dependências
 
-Crie um arquivo `.env` na raiz do projeto com a URL da API do Xano:
+```bash
+pip install -r requirements.txt
+```
 
-```text
+### 5. Configure as variáveis de ambiente
+
+Crie um arquivo `.env` na raiz do projeto e configure o endereço do workspace Xano:
+
+```env
 XANO_BASE_URL=https://seu-workspace.xano.io
 ```
 
-### Execução
+Substitua o endereço pelo endereço real do seu workspace.
 
-Inicie o aplicativo em modo de produção.
-
-**Windows (PowerShell):**
-
-```powershell
-.venv\Scripts\reflex.exe run --env prod --single-port
-```
-
-**Linux ou macOS:**
+### 6. Execute a aplicação
 
 ```bash
-.venv/bin/reflex run --env prod --single-port
+reflex run --env prod --single-port
 ```
 
-Depois, abra a URL exibida pelo Reflex, normalmente `http://localhost:3000/`.
+> **Importante:** a aplicação depende de um workspace Xano configurado corretamente. O repositório não disponibiliza uma demonstração pública hospedada.
 
-### Contas de demonstração (para avaliação)
+---
 
-Para testar os dois perfis, use as contas de demonstração abaixo:
+## 📚 Documentação
 
-| Perfil      | Login              | Senha              |
-|-------------|--------------------|--------------------|
-| Gestor      | `[login do gestor]`      | `[senha de demonstração]` |
-| Colaborador | `[login do colaborador]` | `[senha de demonstração]` |
+O projeto possui documentação complementar para apoiar o entendimento da arquitetura e das regras de negócio:
 
-> Estas contas existem apenas para teste e avaliação. Não utilize senhas reais em testes públicos. Caso as credenciais não funcionem, solicite ao grupo ou ao responsável pelo ambiente.
+- `docs/project-overview.md` — visão geral do projeto.
+- `docs/domain-model.md` — modelo de domínio.
+- `docs/banco-de-dados.dbml` — estrutura do banco de dados.
+- `openspec/specs/` — especificações das funcionalidades.
+- `openspec/changes/` — histórico de propostas e alterações.
 
-## Perfis de usuários
+---
 
-### Gestor
+## ⚠️ Limitações conhecidas
 
-Pode utilizar:
+O projeto foi desenvolvido como um MVP acadêmico. Algumas funcionalidades não fazem parte do escopo atual:
 
-- Visão geral do painel.
-- Consulta de vendas e histórico.
-- Consulta de estoque.
-- Cadastro, edição e remoção de produtos e categorias.
-- Cadastro, edição e remoção de fornecedores.
-- Cadastro, edição, inativação e reativação de funcionários.
-- Consulta de dados da equipe, incluindo salário.
+- Controle de lotes e datas de validade.
+- Ordens de compra e movimentações detalhadas de estoque.
+- Cadastro completo de receitas médicas.
+- Parcelamento e conciliação de pagamentos.
+- Edição ou exclusão de vendas já confirmadas.
+- Autenticação individual para clientes.
 
-O gestor não pode registrar vendas.
+---
 
-### Colaborador
+## 👨‍💻 Equipe e contribuições
 
-Pode utilizar:
+Projeto desenvolvido em grupo para a disciplina de Innovation Lab, no curso de Sistemas de Informação da Faculdade Impacta.
 
-- Cadastro, edição e inativação de clientes e seus endereços.
-- Consulta de estoque.
-- Registro e consulta de vendas.
-- Atualização do próprio login e senha em Minha conta.
+| Integrante |
+|---|
+| Vinícius de Faria Leal |
+| Sérgio Teresa Sebastião |
+| **Gustavo Pedrosa Alves** |
+| Luan Santiago Papaterra |
 
-O colaborador não pode acessar painel do gestor, produtos, fornecedores ou equipe.
+### Minha participação
 
-### Cliente
+Durante o desenvolvimento do FarmaGestão, participei principalmente da estruturação do backend e da integração com o Xano, incluindo:
 
-O cliente é um registro cadastrado pela farmácia. Não possui login e não acessa o aplicativo.
+- Criação e organização de tabelas e relacionamentos do banco de dados.
+- Desenvolvimento e integração de APIs.
+- Utilização de XanoScript na estruturação das funcionalidades.
+- Aplicação do OpenSpec para especificação e organização das mudanças.
+- Colaboração na construção e evolução da aplicação.
 
-## Funcionalidades
+---
 
-- Login com validação de usuário, senha e perfil.
-- Proteção de páginas e operações por perfil.
-- Painel do gestor com vendas, itens vendidos, estoque crítico e funcionários ativos.
-- Cadastro e manutenção de produtos e categorias.
-- Cadastro e manutenção de fornecedores.
-- Cadastro, edição e inativação de clientes e endereços.
-- Cadastro de funcionários com criação da conta de acesso.
-- Inativação e reativação de funcionários.
-- Registro de vendas presenciais ou online.
-- Seleção de forma de pagamento entre dinheiro, cartão e Pix.
-- Cálculo automático do valor total da venda.
-- Baixa automática do estoque após a confirmação.
-- Bloqueio de venda sem estoque suficiente.
-- Exigência de cliente e número da receita para medicamentos controlados.
-- Histórico de vendas e identificação do atendente.
-- Atualização de login e senha pelo colaborador.
+<div align="center">
 
-## Manual de utilização
+### Desenvolvido com tecnologia e colaboração.
 
-### 1. Entrar no sistema
+**FarmaGestão — Innovation Lab | Sistemas de Informação**
 
-1. Abra a página inicial ou `/login`.
-2. Informe o login e a senha fornecidos pelo gestor ou responsável pelo ambiente.
-3. Selecione ou aguarde a identificação automática do perfil.
-4. Confirme a entrada.
+[![GitHub](https://img.shields.io/badge/GitHub-Gustavo_Pedrosa-181717?style=for-the-badge&logo=github)](https://github.com/gustavopedrosa-dev)
 
-**Resultado esperado:** contas ativas são redirecionadas para a área correspondente ao perfil. Contas inativas ou inválidas não conseguem entrar.
-
-### 2. Utilizar o painel como gestor
-
-1. Entre com uma conta de gestor.
-2. Acesse **Visão geral** no menu.
-3. Consulte vendas do dia, valor vendido, itens vendidos e estoque abaixo do mínimo.
-
-**Resultado esperado:** os indicadores refletem os dados válidos cadastrados no Xano.
-
-### 3. Cadastrar ou editar um produto
-
-1. Entre como gestor.
-2. Acesse **Produtos**.
-3. Clique em **Cadastrar** ou **Editar**.
-4. Informe nome, descrição, código de barras, categoria, fornecedor, preço, quantidade em estoque e estoque mínimo.
-5. Marque **Medicamento controlado** quando o produto exigir receita.
-6. Confirme o cadastro ou a edição.
-
-**Resultado esperado:** o produto aparece na lista e passa a estar disponível para consulta e venda. Produtos abaixo do mínimo são destacados como necessidade de reposição.
-
-### 4. Cadastrar um cliente
-
-1. Entre como colaborador.
-2. Acesse **Clientes**.
-3. Clique em cadastrar.
-4. Informe nome, CPF, data de nascimento, telefone, e-mail e endereço.
-5. Confirme o cadastro.
-
-**Resultado esperado:** o cliente fica disponível para seleção em vendas e mantém o histórico de compras.
-
-Para editar um cliente, utilize **Editar** na linha correspondente. Para inativá-lo, utilize a opção **Inativar** e confirme a ação. Clientes inativos não devem ser utilizados em novas vendas, mas seus registros e histórico são preservados.
-
-### 5. Cadastrar um funcionário
-
-1. Entre como gestor.
-2. Acesse **Equipe**.
-3. Clique em cadastrar funcionário.
-4. Informe os dados pessoais, cargo e salário.
-5. Informe o login desejado e finalize o cadastro.
-6. Guarde e entregue ao funcionário a senha inicial exibida no momento do provisionamento.
-
-**Resultado esperado:** funcionário e conta de acesso são criados com o perfil de colaborador e situação ativa.
-
-### 6. Inativar ou reativar um funcionário
-
-1. Entre como gestor.
-2. Acesse **Equipe**.
-3. Localize o funcionário.
-4. Clique em **Inativar** para desativar o acesso ou em **Reativar** para restaurá-lo.
-5. Confirme a ação no diálogo.
-
-**Resultado esperado:** a conta inativa deixa de acessar o sistema e não pode registrar novas vendas. Ao reativar, a conta volta a ficar ativa e o perfil de colaborador é preservado. O histórico anterior continua disponível.
-
-### 7. Registrar uma venda
-
-1. Entre como colaborador.
-2. Acesse **Atendimento** ou **Novo atendimento**.
-3. Informe o código do produto e a quantidade.
-4. Clique em **Adicionar item**.
-5. Repita a operação para adicionar outros produtos.
-6. Confira o nome e a quantidade de cada item.
-7. Confira o **Valor total**, calculado automaticamente por quantidade e preço.
-8. Informe o ID do cliente, quando necessário.
-9. Selecione canal presencial ou online.
-10. Selecione dinheiro, cartão ou Pix.
-11. Informe o número da receita quando houver produto controlado.
-12. Clique em **Confirmar venda**.
-
-**Resultados esperados:**
-
-- Itens são exibidos pelo nome e pela quantidade.
-- O valor total é atualizado ao adicionar os produtos.
-- O estoque dos produtos é reduzido após a confirmação.
-- A venda não é salva sem estoque suficiente.
-- Produto controlado exige cliente cadastrado e número da receita.
-- O histórico registra canal, atendente, forma de pagamento e itens.
-
-Se alguma regra impedir a venda, uma mensagem vermelha de erro aparece no modal informando o motivo.
-
-### 8. Consultar vendas e estoque
-
-**Colaborador:**
-
-1. Acesse **Vendas** para consultar o histórico disponível.
-2. Acesse **Estoque** para consultar disponibilidade e produtos abaixo do mínimo.
-
-**Gestor:**
-
-1. Acesse **Vendas** para consultar o histórico.
-2. Acesse **Estoque** para acompanhar reposição.
-3. Acesse o painel para acompanhar indicadores do dia.
-
-### 9. Alterar login e senha
-
-Somente colaboradores podem alterar suas próprias credenciais.
-
-1. Acesse **Minha conta**.
-2. Informe o novo login e confirme.
-3. Para alterar a senha, informe a senha atual e a nova senha nos campos correspondentes.
-4. Confirme a operação.
-
-**Resultado esperado:** o colaborador continua na sessão atual com o mesmo perfil e vínculo com o funcionário. Senhas inválidas ou usadas por outra conta são recusadas.
-
-## Exemplos de utilização
-
-### Venda comum
-
-Exemplo de cenário:
-
-- Produto: Dipirona.
-- Quantidade: 2.
-- Preço unitário: R$ 12,50.
-- Canal: presencial.
-- Forma de pagamento: dinheiro.
-
-Ao adicionar o item, a área de itens mostra **Dipirona - Quantidade: 2** e o total mostrado é **R$ 25,00**. Após confirmar, o estoque diminui duas unidades.
-
-### Venda de medicamento controlado
-
-Exemplo de cenário:
-
-- Cliente cadastrado e ativo.
-- Medicamento marcado como controlado.
-- Número da receita informado.
-
-O sistema permite confirmar a venda e registra o vínculo com o cliente e a receita.
-
-Se o número da receita estiver vazio, o sistema informa:
-
-> Venda de medicamento controlado não pode ser realizada sem número da receita.
-
-### Reposição de estoque
-
-Se um produto tiver quantidade menor que o estoque mínimo, ele aparece destacado como necessidade de reposição. O usuário não consegue vender quantidade superior à disponível.
-
-### Inativação e reativação de funcionário
-
-Ao inativar um funcionário, a conta não pode fazer novo login. Ao reativar, o usuário volta a poder entrar com o mesmo perfil e login. Vendas históricas permanecem vinculadas ao atendente original.
-
-## Limitações conhecidas
-
-Por se tratar de um MVP acadêmico, o sistema tem estas limitações:
-
-- Não há URL pública configurada no repositório; o deploy precisa ser realizado separadamente.
-- Não há lote, validade, pedido de compra ou histórico detalhado de movimentação de estoque.
-- Não há cadastro detalhado de receita médica. Na venda controlada, somente cliente e número da receita são exigidos.
-- Não há controle de parcelas ou conciliação financeira.
-- Vendas confirmadas não são editadas ou removidas pela interface para preservar o histórico.
-- Funcionários podem ser inativados e reativados. Clientes podem ser inativados, sem fluxo de reativação. Produtos, categorias e fornecedores são removidos, não inativados.
-- O gestor não registra vendas nem altera cadastros de clientes.
-- O colaborador não visualiza salários nem administra equipe, produtos e fornecedores.
-- O cliente final não possui conta de acesso.
-- A disponibilidade depende da configuração correta de `XANO_BASE_URL` e do workspace Xano associado.
-
-## Tecnologias
-
-- Python e Reflex.
-- XanoScript e Xano como backend e banco de dados.
-- HTTPX para comunicação entre frontend e backend.
-- OpenSpec para especificação das mudanças.
-
-## Estrutura principal
-
-```text
-api/                   Adaptador das APIs do Xano
-connectdrogs/          Aplicação Reflex
-docs/                  Documentação e protótipo
-openspec/              Especificações e histórico de changes
-tests/                 Testes automatizados
-xano/                  Definições XanoScript versionadas
-```
-
-## Documentação relacionada
-
-- [Visão do projeto](docs/project-overview.md)
-- [Modelo de domínio](docs/domain-model.md)
-- [Especificação da equipe](openspec/specs/equipe-minha-conta/spec.md)
-- [Especificação de vendas](openspec/specs/vendas/spec.md)
+</div>

@@ -1,8 +1,40 @@
-assets/external/
-__pycache__/
-.states
-.web
-*.py[cod]
-*.db
+
+# Ambiente e configurações
 .venv/
+venv/
 .env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Reflex e frontend
+.web/
+node_modules/
+.next/
+dist/
+build/
+
+# Dados locais
+.states/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editores
+.idea/
+
+# Arquivos externos
+assets/external/
